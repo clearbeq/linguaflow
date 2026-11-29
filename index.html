@@ -19,8 +19,6 @@
   }
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
   body{background:var(--bg);color:var(--text);min-height:100vh;transition:color .3s;overflow-x:hidden}
-
-  /* ===== ЖИВОЙ ПЕРЕЛИВАЮЩИЙСЯ ФОН ===== */
   .aurora{position:fixed;inset:-20%;z-index:-2;filter:blur(90px) saturate(1.3);opacity:.55}
   body.light .aurora{opacity:.35}
   .blob{position:absolute;border-radius:50%;mix-blend-mode:screen}
@@ -35,7 +33,6 @@
   @keyframes drift4{to{transform:translate(-12vw,-14vh) scale(1.35)}}
   .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
     background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:26px 26px}
-
   header{display:flex;justify-content:space-between;align-items:center;gap:12px;
     padding:14px 6%;position:sticky;top:0;background:var(--header-bg);
     backdrop-filter:blur(16px);z-index:10;border-bottom:1px solid var(--border)}
@@ -54,7 +51,6 @@
   .icon-btn{background:var(--card2);border:1px solid var(--border);color:var(--text);
     width:38px;height:38px;border-radius:12px;font-size:17px;cursor:pointer;transition:.2s}
   .icon-btn:hover{border-color:var(--accent);transform:translateY(-2px)}
-
   .hero{text-align:center;padding:64px 6% 30px;max-width:920px;margin:0 auto}
   .hero h1{font-size:clamp(30px,5vw,54px);line-height:1.15;margin-bottom:16px}
   .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2),#ff5c9e,var(--accent));
@@ -67,7 +63,6 @@
   .stat b{font-size:22px;display:block;background:linear-gradient(90deg,var(--accent),var(--accent2));
     -webkit-background-clip:text;background-clip:text;color:transparent}
   .stat small{color:var(--muted);font-size:12px}
-
   .btn{background:linear-gradient(90deg,var(--accent),#5a3df0);color:#fff;border:none;
     padding:13px 30px;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;
     transition:.25s;box-shadow:0 8px 24px rgba(124,92,255,.35);text-decoration:none;display:inline-block}
@@ -82,7 +77,6 @@
   .progress-label{color:var(--muted);font-size:14px;margin-top:8px}
   .section-title{max-width:1200px;margin:0 auto;padding:30px 24px 8px;font-size:24px;
     display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
-
   .ach-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;
     max-width:1200px;margin:0 auto;padding:14px 24px 10px}
   .ach{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;
@@ -93,7 +87,6 @@
   .ach .a-icon{font-size:30px;display:block;margin-bottom:8px}
   .ach b{font-size:14px;display:block;margin-bottom:4px}
   .ach small{color:var(--muted);font-size:12px;line-height:1.35;display:block}
-
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
     max-width:1200px;margin:0 auto;padding:16px 24px 60px}
   .module-card{background:var(--card);backdrop-filter:blur(10px);border-radius:20px;padding:24px;cursor:pointer;
@@ -117,7 +110,6 @@
   .module-card.done .done-mark{display:block}
   .mini-bar{height:6px;background:var(--card2);border-radius:6px;margin-top:14px;overflow:hidden}
   .mini-fill{height:100%;background:linear-gradient(90deg,var(--mc1,#2ee6a8),var(--mc2,#2ee6a8));border-radius:6px;transition:width .5s}
-
   #lessonView{display:none;max-width:760px;margin:0 auto;padding:26px 5% 80px}
   .back-btn{background:none;border:none;color:var(--muted);font-size:15px;cursor:pointer;margin-bottom:18px}
   .back-btn:hover{color:var(--text)}
@@ -146,7 +138,6 @@
   .speak-btn{background:var(--card2);border:1px solid var(--border);color:var(--text);
     border-radius:10px;padding:6px 12px;font-size:15px;cursor:pointer;transition:.2s}
   .speak-btn:hover{border-color:var(--accent2)}
-
   .flash-area{margin:18px 0}
   .flashcard{width:100%;min-height:200px;border-radius:18px;cursor:pointer;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -158,7 +149,6 @@
   .flash-nav{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
   @keyframes fcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .fc-anim{animation:fcIn .3s}
-
   #webinarsView{display:none}
   .web-head{text-align:center;padding:56px 6% 10px;max-width:800px;margin:0 auto}
   .web-head h1{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
@@ -189,7 +179,6 @@
   .owner-box .full{margin-bottom:12px}
   .owner-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
   .pin-hint{color:var(--muted);font-size:12px;text-align:center;margin-top:12px}
-
   #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);
     background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--accent);border-radius:16px;
     padding:14px 22px;font-weight:600;z-index:100;transition:transform .4s;
@@ -249,10 +238,8 @@
       <div class="progress-label" id="progressLabel"></div>
     </div>
   </section>
-
   <h2 class="section-title">🏅 Достижения <span class="tag" id="achCounter"></span></h2>
   <div class="ach-grid" id="achGrid"></div>
-
   <h2 class="section-title">📚 Модули</h2>
   <div class="grid" id="modulesGrid"></div>
 </div>
@@ -279,6 +266,37 @@
 
 <div id="toast"></div>
 <footer>LinguaFlow © 2026 · Учись в своём темпе 💜</footer>
+
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// ТВОИ НАСТРОЙКИ FIREBASE (уже вставлены!)
+const firebaseConfig = {
+  apiKey: "AIzaSyDH_bbQ3uXz0puJYCAH3W7Bmr4Ogu0mYxc",
+  authDomain: "clearbeq.firebaseapp.com",
+  projectId: "clearbeq",
+  storageBucket: "clearbeq.firebasestorage.app",
+  messagingSenderId: "255674006716",
+  appId: "1:255674006716:web:e7ea83840b95c8a8fee4b9",
+  measurementId: "G-HN7TG456H7"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const webinarsCol = collection(db, "webinars");
+
+window.fbDb = db;
+window.fbWebinarsCol = webinarsCol;
+window.fbAddDoc = addDoc;
+window.fbDeleteDoc = deleteDoc;
+window.fbDoc = doc;
+window.fbOnSnapshot = onSnapshot;
+window.fbQuery = query;
+window.fbOrderBy = orderBy;
+window.fbServerTimestamp = serverTimestamp;
+</script>
 
 <script>
 /* ================= MODULES (15) ================= */
@@ -848,12 +866,11 @@ function finishModule(){
     </div>`;
 }
 
-/* ================= WEBINARS ================= */
-const OWNER_PIN = "1234"; // ← смени PIN владельца здесь!
-let webinars = JSON.parse(localStorage.getItem('lf_webinars') || '[]');
+/* ================= WEBINARS WITH FIREBASE ================= */
+const OWNER_PIN = "1234"; // ← смени PIN!
 let ownerMode = false;
+let currentWebinars = [];
 
-function saveWebinars(){ localStorage.setItem('lf_webinars', JSON.stringify(webinars)); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function fmtDate(iso){
   if(!iso) return 'Дата уточняется';
@@ -861,14 +878,30 @@ function fmtDate(iso){
   return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}) + ' · ' +
          d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
 }
+
+function initFirebaseListener(){
+  if(typeof window.fbOnSnapshot !== 'function'){
+    setTimeout(initFirebaseListener, 2000);
+    return;
+  }
+  const q = window.fbQuery(window.fbWebinarsCol, window.fbOrderBy("createdAt","desc"));
+  window.fbOnSnapshot(q, (snapshot) => {
+    currentWebinars = snapshot.docs.map(doc => ({id: doc.id, ...doc.data()}));
+    renderWebinars();
+  }, (error) => {
+    console.error("Firebase error:", error);
+    toast('⚠️ Ошибка подключения к базе данных');
+  });
+}
+
 function renderWebinars(){
   renderHeader();
   const grid = document.getElementById('webGrid');
   grid.innerHTML = '';
-  if(webinars.length === 0){
+  if(currentWebinars.length === 0){
     grid.innerHTML = `<div class="empty-web">📭 Пока нет запланированных вебинаров.<br>Загляни позже!</div>`;
   } else {
-    webinars.forEach((w,i)=>{
+    currentWebinars.forEach((w)=>{
       const card = document.createElement('div');
       card.className = 'web-card';
       card.innerHTML = `
@@ -878,13 +911,14 @@ function renderWebinars(){
         <div class="w-date">🗓 ${fmtDate(w.date)}</div>
         <div class="w-actions">
           <a class="btn small" href="${esc(w.link)}" target="_blank" rel="noopener">🔗 Подключиться</a>
-          ${ownerMode ? `<button class="del-btn" onclick="deleteWebinar(${i})">🗑 Удалить</button>` : ''}
+          ${ownerMode ? `<button class="del-btn" onclick="deleteWebinar('${w.id}')">🗑 Удалить</button>` : ''}
         </div>`;
       grid.appendChild(card);
     });
   }
   renderOwnerPanel();
 }
+
 function toggleOwnerLogin(){
   const panel = document.getElementById('ownerPanel');
   if(ownerMode){ ownerMode=false; panel.style.display='none'; renderWebinars(); return; }
@@ -902,11 +936,13 @@ function toggleOwnerLogin(){
     </div>`;
   document.getElementById('pinInput').focus();
 }
+
 function ownerLogin(){
   const pin = document.getElementById('pinInput').value;
   if(pin === OWNER_PIN){ ownerMode = true; toast('👑 Режим владельца включён'); renderWebinars(); }
   else toast('❌ Неверный PIN');
 }
+
 function renderOwnerPanel(){
   const panel = document.getElementById('ownerPanel');
   const btn = document.getElementById('ownerToggleBtn');
@@ -925,31 +961,47 @@ function renderOwnerPanel(){
       <div class="owner-actions">
         <button class="btn small" onclick="addWebinar()">➕ Опубликовать вебинар</button>
       </div>
-      <div class="pin-hint">PIN владельца меняется в коде (OWNER_PIN).</div>
+      <div class="pin-hint">Вебинар появится у ВСЕХ посетителей сайта мгновенно.</div>
     </div>`;
 }
-function addWebinar(){
+
+async function addWebinar(){
   const title = document.getElementById('wTitle').value.trim();
   const link  = document.getElementById('wLink').value.trim();
   const desc  = document.getElementById('wDesc').value.trim();
   const date  = document.getElementById('wDate').value;
   if(!title){ toast('⚠️ Укажи название вебинара'); return; }
   if(!/^https?:\/\/.+/.test(link)){ toast('⚠️ Вставь корректную ссылку (https://...)'); return; }
-  webinars.unshift({title, link, desc, date});
-  saveWebinars();
-  toast('✅ Вебинар опубликован!');
-  renderWebinars();
+  
+  try {
+    await window.fbAddDoc(window.fbWebinarsCol, {
+      title, link, desc, date,
+      createdAt: window.fbServerTimestamp()
+    });
+    toast('✅ Вебинар опубликован! Все увидят его сейчас.');
+    document.getElementById('wTitle').value = '';
+    document.getElementById('wLink').value = '';
+    document.getElementById('wDesc').value = '';
+    document.getElementById('wDate').value = '';
+  } catch(e){
+    toast('❌ Ошибка при публикации: ' + e.message);
+  }
 }
-function deleteWebinar(i){
-  if(confirm('Удалить вебинар «'+webinars[i].title+'»?')){
-    webinars.splice(i,1); saveWebinars(); renderWebinars();
+
+async function deleteWebinar(id){
+  if(!confirm('Удалить этот вебинар?')) return;
+  try {
+    await window.fbDeleteDoc(window.fbDoc(window.fbDb, "webinars", id));
     toast('🗑 Вебинар удалён');
+  } catch(e){
+    toast('❌ Ошибка удаления: ' + e.message);
   }
 }
 
 /* ================= INIT ================= */
 applyTheme();
 renderHome();
+initFirebaseListener();
 </script>
 </body>
 </html>
