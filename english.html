@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinguaFlow — учи английский легко</title>
+<style>
+  :root{
+    --bg:#0b0e20; --card:rgba(26,30,60,.75); --card2:#232858;
+    --accent:#7c5cff; --accent2:#00d4ff; --green:#2ee6a8;
+    --red:#ff5c7a; --text:#eef0ff; --muted:#9aa0c7;
+    --header-bg:rgba(11,14,32,.7); --border:rgba(255,255,255,.09);
+  }
+  body.light{
+    --bg:#eef1fc; --card:rgba(255,255,255,.8); --card2:#e9edfb;
+    --accent:#6a48f5; --accent2:#0099cc; --green:#0cae7c;
+    --red:#e0435f; --text:#1c2040; --muted:#6b7194;
+    --header-bg:rgba(238,241,252,.7); --border:rgba(20,25,60,.1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:var(--bg);color:var(--text);min-height:100vh;transition:color .3s;overflow-x:hidden}
+
+  /* ===== ЖИВОЙ ПЕРЕЛИВАЮЩИЙСЯ ФОН ===== */
+  .aurora{position:fixed;inset:-20%;z-index:-2;filter:blur(90px) saturate(1.3);opacity:.55}
+  body.light .aurora{opacity:.35}
+  .blob{position:absolute;border-radius:50%;mix-blend-mode:screen}
+  body.light .blob{mix-blend-mode:multiply}
+  .b1{width:55vw;height:55vw;left:-10%;top:-15%;background:radial-gradient(circle,#7c5cff,transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+  .b2{width:50vw;height:50vw;right:-12%;top:5%;background:radial-gradient(circle,#00d4ff,transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
+  .b3{width:48vw;height:48vw;left:15%;bottom:-20%;background:radial-gradient(circle,#ff5c9e,transparent 65%);animation:drift3 38s ease-in-out infinite alternate}
+  .b4{width:40vw;height:40vw;right:10%;bottom:-10%;background:radial-gradient(circle,#2ee6a8,transparent 65%);animation:drift4 30s ease-in-out infinite alternate}
+  @keyframes drift1{to{transform:translate(18vw,14vh) scale(1.25)}}
+  @keyframes drift2{to{transform:translate(-16vw,20vh) scale(.85)}}
+  @keyframes drift3{to{transform:translate(14vw,-16vh) scale(1.2)}}
+  @keyframes drift4{to{transform:translate(-12vw,-14vh) scale(1.35)}}
+  .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:26px 26px}
+
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:14px 6%;position:sticky;top:0;background:var(--header-bg);
+    backdrop-filter:blur(16px);z-index:10;border-bottom:1px solid var(--border)}
+  .logo{font-size:22px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .logo span{background:linear-gradient(90deg,var(--accent),var(--accent2),#ff5c9e,var(--accent));
+    background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:flow 6s linear infinite}
+  @keyframes flow{to{background-position:300% 0}}
+  nav{display:flex;gap:6px;background:var(--card2);padding:5px;border-radius:14px}
+  .nav-btn{background:none;border:none;color:var(--muted);padding:8px 18px;border-radius:10px;
+    font-size:14px;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap}
+  .nav-btn.active{background:linear-gradient(90deg,var(--accent),#5a3df0);color:#fff}
+  .header-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .badge{background:var(--card2);padding:7px 14px;border-radius:20px;
+    font-weight:600;font-size:13px;border:1px solid rgba(124,92,255,.4);white-space:nowrap}
+  .icon-btn{background:var(--card2);border:1px solid var(--border);color:var(--text);
+    width:38px;height:38px;border-radius:12px;font-size:17px;cursor:pointer;transition:.2s}
+  .icon-btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+  .hero{text-align:center;padding:64px 6% 30px;max-width:920px;margin:0 auto}
+  .hero h1{font-size:clamp(30px,5vw,54px);line-height:1.15;margin-bottom:16px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2),#ff5c9e,var(--accent));
+    background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:flow 5s linear infinite}
+  .hero p{color:var(--muted);font-size:17px;max-width:640px;margin:0 auto 26px}
+  .stats-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .stat{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);
+    border-radius:16px;padding:12px 22px;text-align:center;min-width:120px}
+  .stat b{font-size:22px;display:block;background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat small{color:var(--muted);font-size:12px}
+
+  .btn{background:linear-gradient(90deg,var(--accent),#5a3df0);color:#fff;border:none;
+    padding:13px 30px;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;
+    transition:.25s;box-shadow:0 8px 24px rgba(124,92,255,.35);text-decoration:none;display:inline-block}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(124,92,255,.5)}
+  .btn.ghost{background:var(--card2);color:var(--text);box-shadow:none;border:1px solid var(--border)}
+  .btn.small{padding:9px 18px;font-size:13px}
+  .progress-wrap{max-width:500px;margin:28px auto 0}
+  .progress-bar{height:12px;background:var(--card2);border-radius:10px;overflow:hidden}
+  .progress-fill{height:100%;width:0%;border-radius:10px;transition:width .6s;
+    background:linear-gradient(90deg,var(--accent),var(--accent2),#ff5c9e);background-size:200% 100%;
+    animation:flow 4s linear infinite}
+  .progress-label{color:var(--muted);font-size:14px;margin-top:8px}
+  .section-title{max-width:1200px;margin:0 auto;padding:30px 24px 8px;font-size:24px;
+    display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+
+  .ach-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;
+    max-width:1200px;margin:0 auto;padding:14px 24px 10px}
+  .ach{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;
+    padding:16px;text-align:center;transition:.3s;opacity:.45;filter:grayscale(1);
+    display:flex;flex-direction:column;align-items:center;min-height:130px}
+  .ach.unlocked{opacity:1;filter:none;border-color:rgba(124,92,255,.55);
+    box-shadow:0 6px 24px rgba(124,92,255,.2)}
+  .ach .a-icon{font-size:30px;display:block;margin-bottom:8px}
+  .ach b{font-size:14px;display:block;margin-bottom:4px}
+  .ach small{color:var(--muted);font-size:12px;line-height:1.35;display:block}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+    max-width:1200px;margin:0 auto;padding:16px 24px 60px}
+  .module-card{background:var(--card);backdrop-filter:blur(10px);border-radius:20px;padding:24px;cursor:pointer;
+    border:1px solid var(--border);transition:.3s;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;min-height:235px}
+  .module-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--mc1,#7c5cff),var(--mc2,#00d4ff))}
+  .module-card::after{content:'';position:absolute;width:140px;height:140px;border-radius:50%;
+    right:-50px;top:-50px;background:radial-gradient(circle,var(--mc1,#7c5cff),transparent 70%);
+    opacity:.18;transition:.4s;pointer-events:none}
+  .module-card:hover{transform:translateY(-6px);border-color:var(--mc1,#7c5cff);
+    box-shadow:0 16px 44px rgba(0,0,0,.35)}
+  .module-card:hover::after{opacity:.35;transform:scale(1.4)}
+  .module-card .emoji{font-size:36px;margin-bottom:12px;display:block}
+  .module-card h3{font-size:18px;margin-bottom:8px}
+  .module-card p{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:14px;flex:1}
+  .tag{display:inline-block;font-size:12px;padding:4px 12px;border-radius:12px;
+    background:rgba(124,92,255,.18);color:var(--accent);font-weight:600;align-self:flex-start}
+  body:not(.light) .tag{color:#b9a8ff}
+  .done-mark{position:absolute;top:16px;right:16px;font-size:20px;display:none}
+  .module-card.done .done-mark{display:block}
+  .mini-bar{height:6px;background:var(--card2);border-radius:6px;margin-top:14px;overflow:hidden}
+  .mini-fill{height:100%;background:linear-gradient(90deg,var(--mc1,#2ee6a8),var(--mc2,#2ee6a8));border-radius:6px;transition:width .5s}
+
+  #lessonView{display:none;max-width:760px;margin:0 auto;padding:26px 5% 80px}
+  .back-btn{background:none;border:none;color:var(--muted);font-size:15px;cursor:pointer;margin-bottom:18px}
+  .back-btn:hover{color:var(--text)}
+  .lesson-head{margin-bottom:22px;text-align:center}
+  .lesson-head h2{font-size:28px;margin-bottom:8px}
+  .theory{background:var(--card);backdrop-filter:blur(10px);border-radius:18px;padding:24px;
+    border:1px solid var(--border);margin-bottom:24px;line-height:1.7;font-size:15px}
+  .theory h3{color:var(--accent2);margin-bottom:12px}
+  .theory table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  .theory td,.theory th{padding:8px 12px;border:1px solid var(--border);text-align:left}
+  .theory th{background:var(--card2)}
+  .theory .ex{color:var(--green);font-style:italic}
+  .quiz-card{background:var(--card);backdrop-filter:blur(10px);border-radius:18px;padding:26px;border:1px solid var(--border)}
+  .q-counter{color:var(--muted);font-size:14px;margin-bottom:10px;text-align:center}
+  .q-text{font-size:19px;font-weight:600;margin-bottom:18px;line-height:1.4;text-align:center}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{background:var(--card2);border:2px solid transparent;border-radius:12px;
+    padding:13px 18px;font-size:15px;color:var(--text);cursor:pointer;text-align:center;transition:.2s}
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt.correct{border-color:var(--green);background:rgba(46,230,168,.15)}
+  .opt.wrong{border-color:var(--red);background:rgba(255,92,122,.15)}
+  .feedback{margin-top:14px;font-weight:600;min-height:24px;text-align:center}
+  .next-btn{margin:14px auto 0;display:none}
+  .result{text-align:center;padding:16px}
+  .result .big{font-size:50px;margin-bottom:10px}
+  .speak-btn{background:var(--card2);border:1px solid var(--border);color:var(--text);
+    border-radius:10px;padding:6px 12px;font-size:15px;cursor:pointer;transition:.2s}
+  .speak-btn:hover{border-color:var(--accent2)}
+
+  .flash-area{margin:18px 0}
+  .flashcard{width:100%;min-height:200px;border-radius:18px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:24px;text-align:center;border:1px solid var(--border);
+    background:linear-gradient(135deg,var(--card2),rgba(26,30,60,.4));transition:background .3s}
+  .flashcard.flipped{background:linear-gradient(135deg,rgba(124,92,255,.3),rgba(0,212,255,.18))}
+  .fc-word{font-size:28px;font-weight:700;line-height:1.3}
+  .fc-hint{font-size:13px;color:var(--muted);font-weight:400;margin-top:10px}
+  .flash-nav{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  @keyframes fcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .fc-anim{animation:fcIn .3s}
+
+  #webinarsView{display:none}
+  .web-head{text-align:center;padding:56px 6% 10px;max-width:800px;margin:0 auto}
+  .web-head h1{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+  .web-head p{color:var(--muted);font-size:16px;margin-bottom:22px}
+  .web-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+    max-width:1200px;margin:0 auto;padding:16px 24px 40px}
+  .web-card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:20px;
+    padding:24px;display:flex;flex-direction:column;min-height:250px;transition:.3s;text-align:center}
+  .web-card:hover{transform:translateY(-6px);border-color:var(--accent2);box-shadow:0 16px 40px rgba(0,0,0,.25)}
+  .web-card .w-icon{font-size:34px;margin-bottom:10px}
+  .web-card h3{font-size:18px;margin-bottom:8px}
+  .web-card .w-desc{color:var(--muted);font-size:14px;line-height:1.5;flex:1;margin-bottom:12px}
+  .web-card .w-date{font-size:13px;font-weight:600;color:var(--accent2);margin-bottom:14px}
+  .web-card .w-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .del-btn{background:none;border:1px solid var(--red);color:var(--red);border-radius:10px;
+    padding:8px 14px;font-size:13px;cursor:pointer;transition:.2s}
+  .del-btn:hover{background:rgba(255,92,122,.15)}
+  .empty-web{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 20px;
+    background:var(--card);border:1px dashed var(--border);border-radius:20px;font-size:16px}
+  .owner-panel{max-width:640px;margin:10px auto 30px;padding:0 24px}
+  .owner-box{background:var(--card);backdrop-filter:blur(10px);border:1px solid rgba(124,92,255,.4);border-radius:20px;padding:26px}
+  .owner-box h3{margin-bottom:16px;text-align:center}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .owner-box input,.owner-box textarea{width:100%;background:var(--card2);border:1px solid var(--border);
+    color:var(--text);border-radius:12px;padding:12px 14px;font-size:14px;outline:none;transition:.2s}
+  .owner-box input:focus,.owner-box textarea:focus{border-color:var(--accent)}
+  .owner-box textarea{resize:vertical;min-height:70px;margin-bottom:12px}
+  .owner-box .full{margin-bottom:12px}
+  .owner-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+  .pin-hint{color:var(--muted);font-size:12px;text-align:center;margin-top:12px}
+
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);
+    background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--accent);border-radius:16px;
+    padding:14px 22px;font-weight:600;z-index:100;transition:transform .4s;
+    box-shadow:0 12px 40px rgba(0,0,0,.4);max-width:90vw;text-align:center}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+  .confetti{position:fixed;top:-12px;z-index:99;pointer-events:none;border-radius:3px;
+    animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+  footer{text-align:center;color:var(--muted);padding:26px;font-size:14px;border-top:1px solid var(--border)}
+  @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+  .pop{animation:pop .4s}
+  @media(max-width:1000px){
+    .grid,.web-grid{grid-template-columns:repeat(2,1fr)}
+    .ach-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:640px){
+    .grid,.web-grid,.options,.form-row{grid-template-columns:1fr}
+    .ach-grid{grid-template-columns:repeat(2,1fr)}
+    header{flex-wrap:wrap;justify-content:center}
+    .logo{font-size:18px} .badge{font-size:12px;padding:6px 10px}
+    .aurora{filter:blur(60px)}
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div class="grain"></div>
+
+<header>
+  <div class="logo" onclick="showTab('home')">🌊 Lingua<span>Flow</span></div>
+  <nav>
+    <button class="nav-btn active" id="navHome" onclick="showTab('home')">📚 Модули</button>
+    <button class="nav-btn" id="navWeb" onclick="showTab('webinars')">🎥 Вебинары</button>
+  </nav>
+  <div class="header-right">
+    <div class="badge" title="Ежедневная серия">🔥 <span id="streakCount">0</span></div>
+    <div class="badge">⚡ <span id="xpCount">0</span> XP</div>
+    <button class="icon-btn" id="soundBtn" title="Звук вкл/выкл" onclick="toggleSound()">🔊</button>
+    <button class="icon-btn" id="themeBtn" title="Сменить тему" onclick="toggleTheme()">🌗</button>
+  </div>
+</header>
+
+<div id="homeView">
+  <section class="hero">
+    <h1>Английский — это <em>поток</em>,<br>а не зубрёжка</h1>
+    <p>15 модулей от нуля до уверенного общения. Теория, тесты, карточки с озвучкой и достижения.</p>
+    <button class="btn" onclick="openFirstIncomplete()">Начать обучение →</button>
+    <div class="stats-row">
+      <div class="stat"><b>15</b><small>модулей</small></div>
+      <div class="stat"><b>70+</b><small>вопросов</small></div>
+      <div class="stat"><b>75</b><small>слов в карточках</small></div>
+      <div class="stat"><b>A1–B1</b><small>уровни</small></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="totalProgress"></div></div>
+      <div class="progress-label" id="progressLabel"></div>
+    </div>
+  </section>
+
+  <h2 class="section-title">🏅 Достижения <span class="tag" id="achCounter"></span></h2>
+  <div class="ach-grid" id="achGrid"></div>
+
+  <h2 class="section-title">📚 Модули</h2>
+  <div class="grid" id="modulesGrid"></div>
+</div>
+
+<div id="webinarsView">
+  <section class="web-head">
+    <h1>🎥 Живые вебинары</h1>
+    <p>Занятия с преподавателем в Zoom. Выбирай вебинар и подключайся в назначенное время!</p>
+    <button class="btn ghost small" id="ownerToggleBtn" onclick="toggleOwnerLogin()">🔑 Я владелец сайта</button>
+  </section>
+  <div class="owner-panel" id="ownerPanel" style="display:none"></div>
+  <div class="web-grid" id="webGrid"></div>
+</div>
+
+<div id="lessonView">
+  <button class="back-btn" onclick="goHome()">← Ко всем модулям</button>
+  <div class="lesson-head">
+    <h2 id="lessonTitle"></h2>
+    <span class="tag" id="lessonLevel"></span>
+  </div>
+  <div class="theory" id="theoryBox"></div>
+  <div class="quiz-card" id="quizBox"></div>
+</div>
+
+<div id="toast"></div>
+<footer>LinguaFlow © 2026 · Учись в своём темпе 💜</footer>
+
+<script>
+/* ================= MODULES (15) ================= */
+const MODULES = [
+{
+  emoji:"👋", title:"Основы: приветствия", level:"A1 · Начальный", c1:"#7c5cff", c2:"#00d4ff",
+  desc:"Первые слова, знакомство и вежливые фразы на каждый день.",
+  theory:`<h3>Знакомимся с английским</h3>
+  <table><tr><th>English</th><th>Русский</th></tr>
+  <tr><td>Hello / Hi</td><td>Привет</td></tr>
+  <tr><td>Good morning</td><td>Доброе утро</td></tr>
+  <tr><td>How are you?</td><td>Как дела?</td></tr>
+  <tr><td>Nice to meet you</td><td>Приятно познакомиться</td></tr>
+  <tr><td>Thank you / Thanks</td><td>Спасибо</td></tr>
+  <tr><td>Goodbye / Bye</td><td>Пока / До свидания</td></tr></table>
+  <p class="ex">— Hi! I'm Anna. What's your name? — Nice to meet you, Anna!</p>`,
+  quiz:[
+    {q:"Как сказать «Приятно познакомиться»?", opts:["Nice to meet you","How are you?","Good morning","See you later"], a:0},
+    {q:"Что означает «How are you?»", opts:["Кто ты?","Как дела?","Где ты?","Сколько лет?"], a:1},
+    {q:"Правильный ответ на «Thank you!»", opts:["Goodbye","Hello","You're welcome","Good night"], a:2},
+    {q:"«Good evening» — это...", opts:["Доброе утро","Добрый день","Добрый вечер","Спокойной ночи"], a:2}
+  ],
+  cards:[["Hello","Привет"],["Thank you","Спасибо"],["Please","Пожалуйста"],["Sorry","Извини"],["Goodbye","До свидания"]]
+},
+{
+  emoji:"🔤", title:"Глагол to be", level:"A1 · Начальный", c1:"#00d4ff", c2:"#2ee6a8",
+  desc:"Am, is, are — фундамент английской грамматики.",
+  theory:`<h3>To be — «быть»</h3>
+  <p>В английском нельзя сказать «I student» — нужен глагол-связка:</p>
+  <table><tr><th>Местоимение</th><th>Форма</th><th>Пример</th></tr>
+  <tr><td>I</td><td>am</td><td>I am happy</td></tr>
+  <tr><td>He / She / It</td><td>is</td><td>She is a doctor</td></tr>
+  <tr><td>We / You / They</td><td>are</td><td>They are friends</td></tr></table>
+  <p>Отрицание: <b>not</b> → <span class="ex">I am not tired.</span><br>
+  Вопрос: меняем порядок → <span class="ex">Are you ready?</span></p>`,
+  quiz:[
+    {q:"I ___ a student.", opts:["is","are","am","be"], a:2},
+    {q:"She ___ my sister.", opts:["are","is","am","be"], a:1},
+    {q:"They ___ at home.", opts:["is","am","are","was"], a:2},
+    {q:"Вопрос: «___ you happy?»", opts:["Is","Am","Be","Are"], a:3},
+    {q:"Отрицание: «He ___ tired.»", opts:["is not","not is","are not","am not"], a:0}
+  ],
+  cards:[["I am","Я есть"],["He is","Он есть"],["They are","Они есть"],["Is it...?","Это...?"],["We are not","Мы не"]]
+},
+{
+  emoji:"🍎", title:"Артикли a / an / the", level:"A1 · Начальный", c1:"#ff5c9e", c2:"#ffb347",
+  desc:"Маленькие слова, без которых никак: когда a, когда the.",
+  theory:`<h3>Артикли — указатели существительного</h3>
+  <p><b>a / an</b> — «какой-то один», предмет упоминается впервые. <b>an</b> — перед гласным звуком:</p>
+  <p class="ex">a book, a cat, an apple, an hour (h не читается!)</p>
+  <p><b>the</b> — «тот самый», конкретный или уже известный предмет:</p>
+  <p class="ex">I bought a book. The book is interesting.</p>
+  <table><tr><th>Ситуация</th><th>Артикль</th></tr>
+  <tr><td>Впервые, один из многих</td><td>a / an</td></tr>
+  <tr><td>Уже говорили / единственный</td><td>the (the sun, the moon)</td></tr>
+  <tr><td>Множ. число / неисчисляемое впервые</td><td>без артикля (I like music)</td></tr></table>`,
+  quiz:[
+    {q:"I see ___ elephant.", opts:["a","an","the","—"], a:1},
+    {q:"___ sun is very bright today.", opts:["A","An","The","—"], a:2},
+    {q:"She is ___ engineer.", opts:["a","an","the","—"], a:1},
+    {q:"I have a dog. ___ dog is big.", opts:["A","An","The","—"], a:2},
+    {q:"He plays ___ guitar every evening.", opts:["a","an","the","—"], a:2}
+  ],
+  cards:[["a book","(какая-то) книга"],["an apple","(какое-то) яблоко"],["the sun","солнце (единственное)"],["an hour","час"],["the best","лучший"]]
+},
+{
+  emoji:"🔢", title:"Числа и время", level:"A1 · Начальный", c1:"#2ee6a8", c2:"#00d4ff",
+  desc:"Считаем, называем время и даты без запинки.",
+  theory:`<h3>Numbers & Time</h3>
+  <table><tr><th>Число</th><th>Слово</th><th>⚠️ Ловушка</th></tr>
+  <tr><td>13 / 30</td><td>thirteen / thirty</td><td>не путай!</td></tr>
+  <tr><td>15 / 50</td><td>fifteen / fifty</td><td>ударение разное</td></tr>
+  <tr><td>100</td><td>a hundred</td><td>с артиклем a</td></tr></table>
+  <p><b>Время:</b> <span class="ex">It's five o'clock. It's half past six (6:30). It's quarter to nine (8:45).</span></p>
+  <p><b>Дни недели</b> пишутся с большой буквы: Monday, Tuesday... <b>Предлоги:</b> at 5 pm, on Monday, in July.</p>`,
+  quiz:[
+    {q:"Как сказать 13?", opts:["thirty","thirteen","third","three"], a:1},
+    {q:"6:30 — это...", opts:["half past six","half to six","six half","quarter past six"], a:0},
+    {q:"8:45 — это...", opts:["quarter past eight","quarter to nine","half past eight","nine to eight"], a:1},
+    {q:"Предлог: «___ Monday»", opts:["at","in","on","to"], a:2},
+    {q:"Предлог: «___ 7 o'clock»", opts:["on","in","at","of"], a:2}
+  ],
+  cards:[["thirteen","тринадцать"],["thirty","тридцать"],["half past six","половина седьмого (6:30)"],["o'clock","ровно (о времени)"],["a hundred","сто"]]
+},
+{
+  emoji:"⏰", title:"Present Simple", level:"A1–A2", c1:"#7c5cff", c2:"#ff5c9e",
+  desc:"Рассказываем о привычках, фактах и распорядке дня.",
+  theory:`<h3>Present Simple — простое настоящее</h3>
+  <p>Регулярные действия и факты: <span class="ex">I work every day.</span></p>
+  <p>⚠️ С <b>he / she / it</b> добавляем <b>-s</b>:</p>
+  <table><tr><th>✅ Утверждение</th><th>❌ Отрицание</th><th>❓ Вопрос</th></tr>
+  <tr><td>I play</td><td>I don't play</td><td>Do I play?</td></tr>
+  <tr><td>She play<b>s</b></td><td>She doesn't play</td><td>Does she play?</td></tr></table>
+  <p>Маркеры: <b>always, usually, often, sometimes, never, every day</b>.</p>`,
+  quiz:[
+    {q:"She ___ coffee every morning.", opts:["drink","drinks","drinking","don't drink"], a:1},
+    {q:"We ___ TV in the evening.", opts:["watches","watch","watching","is watch"], a:1},
+    {q:"He ___ like pizza.", opts:["don't","not","doesn't","isn't"], a:2},
+    {q:"___ they live in Moscow?", opts:["Does","Are","Is","Do"], a:3},
+    {q:"Маркер Present Simple:", opts:["yesterday","now","every day","tomorrow"], a:2}
+  ],
+  cards:[["always","всегда"],["usually","обычно"],["never","никогда"],["every day","каждый день"],["often","часто"]]
+},
+{
+  emoji:"🔄", title:"Present Continuous", level:"A2 · Базовый", c1:"#00d4ff", c2:"#7c5cff",
+  desc:"Действия прямо сейчас: am/is/are + глагол-ing.",
+  theory:`<h3>Present Continuous — происходит сейчас</h3>
+  <p>Формула: <b>am / is / are + глагол-ing</b></p>
+  <p class="ex">I am reading now. Look! It is raining.</p>
+  <table><tr><th>Simple (вообще)</th><th>Continuous (сейчас)</th></tr>
+  <tr><td>I drink coffee every day</td><td>I am drinking coffee now</td></tr>
+  <tr><td>She works here</td><td>She is working at the moment</td></tr></table>
+  <p>Маркеры: <b>now, right now, at the moment, Look!, Listen!</b></p>
+  <p>⚠️ Глаголы чувств (like, love, know, want) обычно <b>не</b> используются в Continuous: <span class="ex">I know (не "I am knowing").</span></p>`,
+  quiz:[
+    {q:"Look! The baby ___ .", opts:["sleeps","is sleeping","sleep","sleeping"], a:1},
+    {q:"I ___ English right now.", opts:["study","am studying","studies","studied"], a:1},
+    {q:"They ___ football at the moment.", opts:["play","plays","are playing","is playing"], a:2},
+    {q:"Какое предложение НЕверно?", opts:["She is cooking","I am knowing him","We are watching TV","He is running"], a:1},
+    {q:"Маркер Present Continuous:", opts:["every day","usually","at the moment","never"], a:2}
+  ],
+  cards:[["now","сейчас"],["at the moment","в данный момент"],["I am working","я работаю (сейчас)"],["Look!","Смотри!"],["Listen!","Послушай!"]]
+},
+{
+  emoji:"❓", title:"Вопросы: who, what, where", level:"A1–A2", c1:"#ffb347", c2:"#ff5c9e",
+  desc:"Question words — ключ к любому разговору.",
+  theory:`<h3>Вопросительные слова</h3>
+  <table><tr><th>Слово</th><th>Значение</th><th>Пример</th></tr>
+  <tr><td>Who</td><td>кто</td><td>Who is she?</td></tr>
+  <tr><td>What</td><td>что / какой</td><td>What is this?</td></tr>
+  <tr><td>Where</td><td>где / куда</td><td>Where do you live?</td></tr>
+  <tr><td>When</td><td>когда</td><td>When is the party?</td></tr>
+  <tr><td>Why</td><td>почему</td><td>Why are you sad?</td></tr>
+  <tr><td>How</td><td>как</td><td>How does it work?</td></tr>
+  <tr><td>How much / many</td><td>сколько</td><td>How many books?</td></tr></table>
+  <p>Схема: <b>Вопрос. слово + do/does/is/are + подлежащее...</b> → <span class="ex">Where does she work?</span></p>
+  <p><b>How much</b> — неисчисляемое (money, water), <b>How many</b> — исчисляемое (books, friends).</p>`,
+  quiz:[
+    {q:"«___ do you live?» — In Moscow.", opts:["Who","Where","When","Why"], a:1},
+    {q:"«___ is that man?» — My teacher.", opts:["What","Where","Who","How"], a:2},
+    {q:"«___ are you late?» — Because of traffic.", opts:["Why","When","Who","What"], a:0},
+    {q:"___ apples do you want?", opts:["How much","How many","How long","How old"], a:1},
+    {q:"___ money do you have?", opts:["How many","How much","How often","How far"], a:1}
+  ],
+  cards:[["Who?","Кто?"],["Where?","Где?"],["Why?","Почему?"],["How many?","Сколько? (исчисл.)"],["When?","Когда?"]]
+},
+{
+  emoji:"🕐", title:"Past Simple", level:"A2 · Базовый", c1:"#ff5c9e", c2:"#7c5cff",
+  desc:"Говорим о прошлом: правильные и неправильные глаголы.",
+  theory:`<h3>Past Simple — простое прошедшее</h3>
+  <p>Завершённые действия: <span class="ex">I visited London last year.</span></p>
+  <p><b>Правильные глаголы:</b> + <b>-ed</b> (work → worked).</p>
+  <table><tr><th>Инфинитив</th><th>Past Simple</th><th>Перевод</th></tr>
+  <tr><td>go</td><td>went</td><td>ходить</td></tr>
+  <tr><td>see</td><td>saw</td><td>видеть</td></tr>
+  <tr><td>eat</td><td>ate</td><td>есть</td></tr>
+  <tr><td>buy</td><td>bought</td><td>покупать</td></tr>
+  <tr><td>have</td><td>had</td><td>иметь</td></tr></table>
+  <p>Отрицание/вопрос: <b>didn't / did</b> + инфинитив → <span class="ex">Did you go? I didn't see.</span></p>`,
+  quiz:[
+    {q:"Yesterday I ___ to the park.", opts:["go","goed","went","going"], a:2},
+    {q:"She ___ a new phone last week.", opts:["buyed","bought","buys","buy"], a:1},
+    {q:"We ___ the film yesterday.", opts:["didn't watched","didn't watch","not watched","don't watch"], a:1},
+    {q:"___ you see Tom yesterday?", opts:["Do","Does","Were","Did"], a:3},
+    {q:"Прошедшая форма «eat»:", opts:["eated","ate","eaten","eating"], a:1}
+  ],
+  cards:[["went","ходил (go)"],["saw","видел (see)"],["bought","купил (buy)"],["yesterday","вчера"],["last week","на прошлой неделе"]]
+},
+{
+  emoji:"🧭", title:"Предлоги места и времени", level:"A2 · Базовый", c1:"#2ee6a8", c2:"#ffb347",
+  desc:"In, on, at, under, between — расставляем всё по местам.",
+  theory:`<h3>Предлоги — маленькие, но важные</h3>
+  <table><tr><th>Предлог</th><th>Место</th><th>Время</th></tr>
+  <tr><td>in</td><td>внутри: in the room</td><td>месяцы/годы: in May, in 2026</td></tr>
+  <tr><td>on</td><td>на поверхности: on the table</td><td>дни/даты: on Friday</td></tr>
+  <tr><td>at</td><td>точка: at the door, at school</td><td>часы: at 6 pm</td></tr></table>
+  <p>Другие: <b>under</b> (под), <b>above</b> (над), <b>between</b> (между), <b>next to</b> (рядом), <b>behind</b> (за), <b>in front of</b> (перед).</p>
+  <p class="ex">The cat is under the table. The bank is between the cafe and the shop.</p>`,
+  quiz:[
+    {q:"The book is ___ the table.", opts:["in","on","at","under of"], a:1},
+    {q:"My birthday is ___ May.", opts:["on","at","in","to"], a:2},
+    {q:"Let's meet ___ 5 o'clock.", opts:["in","on","at","by"], a:2},
+    {q:"The cat is ___ the bed (под кроватью).", opts:["above","under","between","next"], a:1},
+    {q:"The bank is ___ the cafe and the shop.", opts:["behind","in front of","between","under"], a:2}
+  ],
+  cards:[["under","под"],["between","между"],["next to","рядом с"],["behind","за / позади"],["in front of","перед"]]
+},
+{
+  emoji:"💪", title:"Модальные глаголы", level:"A2 · Базовый", c1:"#7c5cff", c2:"#2ee6a8",
+  desc:"Can, must, should — возможности, правила и советы.",
+  theory:`<h3>Модальные глаголы</h3>
+  <table><tr><th>Глагол</th><th>Смысл</th><th>Пример</th></tr>
+  <tr><td>can</td><td>могу / умею</td><td>I can swim.</td></tr>
+  <tr><td>must</td><td>должен (обязан)</td><td>You must stop here.</td></tr>
+  <tr><td>should</td><td>стоит (совет)</td><td>You should sleep more.</td></tr>
+  <tr><td>may / might</td><td>возможно</td><td>It might rain.</td></tr></table>
+  <p>⚠️ После модального — глагол <b>без to</b> и без -s: <span class="ex">She can dance (не "can to dance").</span></p>
+  <p><b>mustn't</b> = запрещено, <b>don't have to</b> = не обязательно. Разница огромная!</p>`,
+  quiz:[
+    {q:"I ___ speak three languages.", opts:["can","must","should","may to"], a:0},
+    {q:"You look tired. You ___ rest.", opts:["must to","should","can't","might to"], a:1},
+    {q:"You ___ smoke here. It's forbidden!", opts:["shouldn't","mustn't","don't have to","can"], a:1},
+    {q:"Верно: «She ___ drive.»", opts:["can to","cans","can","is can"], a:2},
+    {q:"«It ___ rain tomorrow» (возможно).", opts:["must","can't","might","should"], a:2}
+  ],
+  cards:[["can","мочь / уметь"],["must","быть должным"],["should","следует"],["might","возможно"],["mustn't","нельзя / запрещено"]]
+},
+{
+  emoji:"✨", title:"Present Perfect", level:"B1 · Средний", c1:"#ff5c9e", c2:"#00d4ff",
+  desc:"Have done: опыт, результат и связь прошлого с настоящим.",
+  theory:`<h3>Present Perfect — прошлое с результатом сейчас</h3>
+  <p>Формула: <b>have / has + V3</b> (третья форма глагола)</p>
+  <p class="ex">I have finished my homework. (= вот результат, она готова)</p>
+  <table><tr><th>Когда используем</th><th>Пример</th></tr>
+  <tr><td>Жизненный опыт (ever / never)</td><td>I have never been to Japan.</td></tr>
+  <tr><td>Результат важен сейчас</td><td>She has lost her keys. (их нет)</td></tr>
+  <tr><td>just / already / yet</td><td>Have you eaten yet?</td></tr></table>
+  <p>⚠️ С точным временем в прошлом (yesterday, in 2010) — только <b>Past Simple</b>:
+  <span class="ex">I saw him yesterday (НЕ "have seen").</span></p>`,
+  quiz:[
+    {q:"I ___ never ___ sushi.", opts:["did / eat","have / eaten","has / eaten","am / eating"], a:1},
+    {q:"She ___ her keys. She can't open the door.", opts:["lost yesterday","has lost","is losing","loses"], a:1},
+    {q:"___ you ever been to London?", opts:["Did","Has","Have","Are"], a:2},
+    {q:"Выбери верное предложение:", opts:["I have seen him yesterday","I saw him yesterday","I have saw him yesterday","I seen him yesterday"], a:1},
+    {q:"V3 от «write»:", opts:["wrote","writed","written","writing"], a:2}
+  ],
+  cards:[["have done","сделал (результат)"],["ever","когда-либо"],["never","никогда"],["already","уже"],["yet","ещё (в вопросах)"]]
+},
+{
+  emoji:"🍕", title:"Еда и ресторан", level:"A2 · Базовый", c1:"#ffb347", c2:"#2ee6a8",
+  desc:"Заказываем еду как местный, а не турист с разговорником.",
+  theory:`<h3>At the restaurant 🍽</h3>
+  <table><tr><th>Фраза</th><th>Перевод</th></tr>
+  <tr><td>A table for two, please.</td><td>Столик на двоих, пожалуйста.</td></tr>
+  <tr><td>Could I see the menu?</td><td>Можно меню?</td></tr>
+  <tr><td>I'd like the pasta.</td><td>Я бы хотел пасту.</td></tr>
+  <tr><td>Could we have the bill, please?</td><td>Счёт, пожалуйста.</td></tr>
+  <tr><td>Is service included?</td><td>Чаевые включены?</td></tr></table>
+  <p><b>I'd like</b> (= I would like) — вежливее, чем «I want». Золотая фраза для заказов!</p>
+  <p class="ex">— Anything to drink? — Just water, please. Still, not sparkling.</p>`,
+  quiz:[
+    {q:"Вежливо заказать пасту:", opts:["Give me pasta","I'd like the pasta","Pasta now","I want pasta fast"], a:1},
+    {q:"Как попросить счёт?", opts:["Money, please!","Could we have the bill, please?","How much you?","Pay now"], a:1},
+    {q:"«A table for two» — столик на...", opts:["двоих","два часа","второй этаж","две персоны плюс"], a:0},
+    {q:"«Sparkling water» — это вода...", opts:["без газа","с газом","горячая","с лимоном"], a:1},
+    {q:"«I'd like» = ...", opts:["I did like","I would like","I liked","I will liked"], a:1}
+  ],
+  cards:[["menu","меню"],["bill","счёт"],["I'd like...","Я бы хотел..."],["sparkling water","газированная вода"],["tip","чаевые"]]
+},
+{
+  emoji:"✈️", title:"Английский в путешествии", level:"A2 · Базовый", c1:"#00d4ff", c2:"#ffb347",
+  desc:"Аэропорт, отель, кафе — выживаем за границей без стресса.",
+  theory:`<h3>Фразы для путешественника</h3>
+  <table><tr><th>Ситуация</th><th>Фраза</th></tr>
+  <tr><td>🛂 Контроль</td><td>Here is my passport.</td></tr>
+  <tr><td>🏨 Отель</td><td>I have a reservation.</td></tr>
+  <tr><td>☕ Кафе</td><td>Can I have a coffee, please?</td></tr>
+  <tr><td>🗺️ Улица</td><td>Excuse me, where is the metro station?</td></tr>
+  <tr><td>💰 Магазин</td><td>How much does it cost?</td></tr>
+  <tr><td>🆘 Помощь</td><td>Could you help me, please?</td></tr></table>
+  <p>💡 Формула вежливости: <b>Could you... / Can I have... + please</b>.</p>`,
+  quiz:[
+    {q:"Как вежливо заказать кофе?", opts:["Give me coffee!","Can I have a coffee, please?","Coffee now.","I want coffee."], a:1},
+    {q:"«How much does it cost?» — о...", opts:["времени","дороге","цене","погоде"], a:2},
+    {q:"В отеле: «I have a ___».", opts:["reservation","fly","ticket office","luggage room"], a:0},
+    {q:"Как обратиться к прохожему?", opts:["Hey you!","Excuse me...","Goodbye","Well done"], a:1}
+  ],
+  cards:[["reservation","бронирование"],["luggage","багаж"],["boarding pass","посадочный талон"],["How much?","Сколько стоит?"],["Where is...?","Где находится...?"]]
+},
+{
+  emoji:"🚀", title:"Future & планы", level:"A2–B1", c1:"#7c5cff", c2:"#00d4ff",
+  desc:"Will, going to и Present Continuous для будущего.",
+  theory:`<h3>Как говорить о будущем</h3>
+  <table><tr><th>Конструкция</th><th>Когда</th><th>Пример</th></tr>
+  <tr><td><b>will</b></td><td>спонтанное решение, прогноз</td><td>I think it will rain.</td></tr>
+  <tr><td><b>be going to</b></td><td>заранее задуманный план</td><td>I'm going to study English.</td></tr>
+  <tr><td><b>Present Continuous</b></td><td>договорённость</td><td>I'm meeting Ann at 5 pm.</td></tr></table>
+  <p class="ex">— The phone is ringing! — I'll get it! (спонтанно → will)</p>`,
+  quiz:[
+    {q:"Спонтанно: «OK, I ___ help you.»", opts:["am going to","will","going","am help"], a:1},
+    {q:"План: «She ___ visit Paris next month.»", opts:["is going to","will be","go","visited"], a:0},
+    {q:"Договорённость: «I ___ the dentist tomorrow at 3.»", opts:["will see","am seeing","see","saw"], a:1},
+    {q:"Прогноз: «I think robots ___ do everything.»", opts:["are","did","will","going"], a:2}
+  ],
+  cards:[["will","буду (спонтанно)"],["going to","собираться"],["tomorrow","завтра"],["next year","в следующем году"],["I think...","Я думаю..."]]
+},
+{
+  emoji:"💬", title:"Идиомы и разговорные фразы", level:"B1 · Средний", c1:"#ff5c9e", c2:"#2ee6a8",
+  desc:"Break a leg! Говорим как носители, а не как учебник.",
+  theory:`<h3>Идиомы — соль языка 🧂</h3>
+  <p>Идиомы нельзя переводить дословно — у них переносный смысл:</p>
+  <table><tr><th>Идиома</th><th>Дословно</th><th>Значение</th></tr>
+  <tr><td>Break a leg!</td><td>Сломай ногу</td><td>Удачи! (перед выступлением)</td></tr>
+  <tr><td>It's a piece of cake</td><td>Кусок торта</td><td>Проще простого</td></tr>
+  <tr><td>Once in a blue moon</td><td>Раз в голубую луну</td><td>Очень редко</td></tr>
+  <tr><td>Under the weather</td><td>Под погодой</td><td>Нездоровится</td></tr>
+  <tr><td>Hit the books</td><td>Ударить книги</td><td>Сесть за учёбу</td></tr>
+  <tr><td>Cost an arm and a leg</td><td>Стоить руку и ногу</td><td>Стоить очень дорого</td></tr></table>
+  <p class="ex">— Good luck on your exam! — Thanks! — Break a leg!</p>`,
+  quiz:[
+    {q:"«It's a piece of cake» означает:", opts:["Это вкусно","Это очень легко","Это десерт","Это дорого"], a:1},
+    {q:"Друг волнуется перед концертом. Скажем:", opts:["Break a leg!","Under the weather","Hit the books","Blue moon"], a:0},
+    {q:"«Once in a blue moon» — это...", opts:["каждую ночь","очень часто","очень редко","никогда"], a:2},
+    {q:"«I'm under the weather» — я...", opts:["загорел","приболел","промок","замёрз насмерть"], a:1},
+    {q:"Новый iPhone costs an arm and a leg — значит он...", opts:["удобный","очень дорогой","сломанный","бесплатный"], a:1}
+  ],
+  cards:[["Break a leg!","Удачи!"],["Piece of cake","Проще простого"],["Under the weather","Нездоровится"],["Hit the books","Учиться"],["Once in a blue moon","Очень редко"]]
+}
+];
+
+/* ================= ACHIEVEMENTS ================= */
+const ACHIEVEMENTS = [
+  {id:"first_step", icon:"🐣", name:"Первый шаг",   desc:"Пройди первый модуль",        check:s=>s.done.length>=1},
+  {id:"half_way",   icon:"🧗", name:"Экватор",     desc:"Пройди 8 модулей",            check:s=>s.done.length>=8},
+  {id:"graduate",   icon:"🎓", name:"Выпускник",   desc:"Пройди все 15 модулей",       check:s=>s.done.length>=MODULES.length},
+  {id:"perfection", icon:"🎯", name:"Снайпер",     desc:"Тест без единой ошибки",      check:s=>s.perfectTests>=1},
+  {id:"sharpshooter",icon:"💎",name:"Безупречно",  desc:"5 идеальных тестов",          check:s=>s.perfectTests>=5},
+  {id:"xp100",      icon:"⚡", name:"Сотка",       desc:"Набери 100 XP",               check:s=>s.xp>=100},
+  {id:"xp500",      icon:"🔮", name:"Магистр XP",  desc:"Набери 500 XP",               check:s=>s.xp>=500},
+  {id:"streak3",    icon:"🔥", name:"В ударе",     desc:"Серия 3 дня подряд",          check:s=>s.streak>=3},
+  {id:"streak7",    icon:"🌋", name:"Неделя огня", desc:"Серия 7 дней подряд",         check:s=>s.streak>=7},
+  {id:"listener",   icon:"🎧", name:"На слух",     desc:"Прослушай 10 слов",           check:s=>s.listens>=10}
+];
+
+/* ================= STATE ================= */
+let state = JSON.parse(localStorage.getItem('linguaflow') || 'null') || {};
+state = Object.assign({xp:0, done:[], perfectTests:0, listens:0, streak:0,
+                       lastDay:null, achievements:[], theme:'dark', sound:true}, state);
+let currentModule=null, qIndex=0, correctCount=0, cardIndex=0, flipped=false;
+
+function save(){ localStorage.setItem('linguaflow', JSON.stringify(state)); }
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function updateStreak(){
+  const t = todayStr();
+  if(state.lastDay === t) return;
+  const y = new Date(Date.now()-864e5).toISOString().slice(0,10);
+  state.streak = (state.lastDay === y) ? state.streak+1 : 1;
+  state.lastDay = t; save();
+}
+
+/* ================= THEME & SOUND ================= */
+function applyTheme(){
+  document.body.classList.toggle('light', state.theme==='light');
+  document.getElementById('themeBtn').textContent = state.theme==='light' ? '☀️' : '🌙';
+}
+function toggleTheme(){ state.theme = state.theme==='light'?'dark':'light'; save(); applyTheme(); }
+function toggleSound(){
+  state.sound = !state.sound; save();
+  document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+  toast(state.sound ? '🔊 Звук включён' : '🔇 Звук выключен');
+}
+
+/* ================= SPEECH ================= */
+if('speechSynthesis' in window){ speechSynthesis.getVoices(); }
+function speak(text){
+  if(!('speechSynthesis' in window)){ toast('😕 Браузер не поддерживает озвучку'); return; }
+  if(!state.sound){ toast('🔇 Включи звук кнопкой в шапке'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.85;
+  const v = speechSynthesis.getVoices().find(v=>v.lang.startsWith('en'));
+  if(v) u.voice = v;
+  speechSynthesis.speak(u);
+  state.listens++; save(); checkAchievements();
+}
+
+/* ================= TOAST / CONFETTI / ACHIEVEMENTS ================= */
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.innerHTML = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 3000);
+}
+function confetti(){
+  const colors=['#7c5cff','#00d4ff','#ff5c9e','#2ee6a8','#ffb347'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.width=c.style.height=(6+Math.random()*8)+'px';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(2+Math.random()*2)+'s';
+    c.style.animationDelay=(Math.random()*.6)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+function checkAchievements(){
+  ACHIEVEMENTS.forEach(a=>{
+    if(!state.achievements.includes(a.id) && a.check(state)){
+      state.achievements.push(a.id);
+      state.xp += 25; save();
+      toast(`🏅 Достижение: <b>${a.icon} ${a.name}</b> · +25 XP`);
+      confetti();
+      renderHeader(); renderAchievements();
+    }
+  });
+}
+
+/* ================= TABS ================= */
+function showTab(tab){
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  document.getElementById('homeView').style.display   = tab==='home' ? 'block' : 'none';
+  document.getElementById('webinarsView').style.display = tab==='webinars' ? 'block' : 'none';
+  document.getElementById('lessonView').style.display = 'none';
+  document.getElementById('navHome').classList.toggle('active', tab==='home');
+  document.getElementById('navWeb').classList.toggle('active', tab==='webinars');
+  window.scrollTo({top:0});
+  if(tab==='home') renderHome(); else renderWebinars();
+}
+
+/* ================= RENDER ================= */
+function renderHeader(){
+  document.getElementById('xpCount').textContent = state.xp;
+  document.getElementById('streakCount').textContent = state.streak;
+  document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+}
+function renderAchievements(){
+  const grid = document.getElementById('achGrid');
+  grid.innerHTML = '';
+  ACHIEVEMENTS.forEach(a=>{
+    const un = state.achievements.includes(a.id);
+    const d = document.createElement('div');
+    d.className = 'ach' + (un ? ' unlocked' : '');
+    d.innerHTML = `<span class="a-icon">${un ? a.icon : '🔒'}</span><b>${a.name}</b><small>${a.desc}</small>`;
+    grid.appendChild(d);
+  });
+  document.getElementById('achCounter').textContent =
+    `${state.achievements.length} / ${ACHIEVEMENTS.length}`;
+}
+function renderHome(){
+  renderHeader(); renderAchievements();
+  const grid = document.getElementById('modulesGrid');
+  grid.innerHTML = '';
+  MODULES.forEach((m,i)=>{
+    const done = state.done.includes(i);
+    const card = document.createElement('div');
+    card.className = 'module-card' + (done ? ' done' : '');
+    card.style.setProperty('--mc1', m.c1);
+    card.style.setProperty('--mc2', m.c2);
+    card.innerHTML = `<span class="done-mark">✅</span>
+      <span class="emoji">${m.emoji}</span>
+      <h3>${i+1}. ${m.title}</h3><p>${m.desc}</p>
+      <span class="tag">${m.level}</span>
+      <div class="mini-bar"><div class="mini-fill" style="width:${done?100:0}%"></div></div>`;
+    card.onclick = ()=>openModule(i);
+    grid.appendChild(card);
+  });
+  const pct = Math.round(state.done.length/MODULES.length*100);
+  document.getElementById('totalProgress').style.width = pct+'%';
+  document.getElementById('progressLabel').textContent =
+    `Пройдено ${state.done.length} из ${MODULES.length} модулей · ${pct}%`;
+}
+
+/* ================= LESSON FLOW ================= */
+function openFirstIncomplete(){
+  const i = MODULES.findIndex((_,idx)=>!state.done.includes(idx));
+  openModule(i===-1 ? 0 : i);
+}
+function openModule(i){
+  updateStreak();
+  currentModule=i; qIndex=0; correctCount=0; cardIndex=0;
+  const m = MODULES[i];
+  document.getElementById('homeView').style.display='none';
+  document.getElementById('webinarsView').style.display='none';
+  document.getElementById('lessonView').style.display='block';
+  document.getElementById('lessonTitle').textContent = m.emoji+' '+m.title;
+  document.getElementById('lessonLevel').textContent = m.level;
+  document.getElementById('theoryBox').innerHTML = m.theory;
+  window.scrollTo({top:0});
+  renderQuestion();
+}
+function goHome(){ showTab('home'); }
+function renderQuestion(){
+  const m = MODULES[currentModule], q = m.quiz[qIndex];
+  document.getElementById('quizBox').innerHTML = `
+    <div class="q-counter">Вопрос ${qIndex+1} из ${m.quiz.length}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="options">${q.opts.map((o,idx)=>
+      `<button class="opt" onclick="answer(${idx})">${o}</button>`).join('')}</div>
+    <div class="feedback" id="fb"></div>
+    <div style="text-align:center"><button class="btn next-btn" id="nextBtn" onclick="nextQuestion()">Дальше →</button></div>`;
+}
+function answer(idx){
+  const q = MODULES[currentModule].quiz[qIndex];
+  const btns = document.querySelectorAll('.opt');
+  btns.forEach(b=>b.disabled=true);
+  btns[q.a].classList.add('correct');
+  const fb = document.getElementById('fb');
+  if(idx===q.a){
+    correctCount++; state.xp+=10; save(); renderHeader();
+    fb.textContent='✅ Верно! +10 XP'; fb.style.color='var(--green)';
+    checkAchievements();
+  } else {
+    btns[idx].classList.add('wrong');
+    fb.textContent='❌ Не совсем. Правильный ответ подсвечен зелёным.';
+    fb.style.color='var(--red)';
+  }
+  document.getElementById('nextBtn').style.display='inline-block';
+}
+function nextQuestion(){
+  qIndex++;
+  if(qIndex < MODULES[currentModule].quiz.length) renderQuestion();
+  else { cardIndex=0; renderCard(); }
+}
+
+/* ================= FLASHCARDS v3 ================= */
+function renderCard(){
+  flipped = false;
+  const m = MODULES[currentModule];
+  const [en, ru] = m.cards[cardIndex];
+  const enSafe = en.replace(/'/g, "\\'");
+  document.getElementById('quizBox').innerHTML = `
+    <div class="q-counter">🃏 Карточки слов · ${cardIndex+1} из ${m.cards.length}</div>
+    <div class="q-text" style="font-size:15px;color:var(--muted)">
+      Нажми на карточку — увидишь перевод. 🔊 — послушать произношение</div>
+    <div class="flash-area">
+      <div class="flashcard" id="fc" onclick="flipCard()">
+        <div class="fc-word" id="fcWord">${en}</div>
+        <div class="fc-hint" id="fcHint">English · нажми для перевода</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:10px">
+      <button class="speak-btn" onclick="speak('${enSafe}')">🔊 Послушать</button>
+    </div>
+    <div class="flash-nav">
+      <button class="btn ghost" onclick="prevCard()" ${cardIndex===0?'disabled style="opacity:.4"':''}>← Назад</button>
+      <button class="btn" onclick="nextCard()">${cardIndex===m.cards.length-1?'Завершить модуль ✓':'Дальше →'}</button>
+    </div>`;
+  if(state.sound) setTimeout(()=>speak(en), 350);
+}
+function flipCard(){
+  const [en, ru] = MODULES[currentModule].cards[cardIndex];
+  flipped = !flipped;
+  const card = document.getElementById('fc');
+  const word = document.getElementById('fcWord');
+  const hint = document.getElementById('fcHint');
+  card.classList.toggle('flipped', flipped);
+  word.textContent = flipped ? ru : en;
+  hint.textContent = flipped ? 'Перевод · нажми, чтобы вернуть' : 'English · нажми для перевода';
+  word.classList.remove('fc-anim'); void word.offsetWidth; word.classList.add('fc-anim');
+}
+function prevCard(){ if(cardIndex>0){cardIndex--;renderCard();} }
+function nextCard(){
+  if(cardIndex < MODULES[currentModule].cards.length-1){ cardIndex++; renderCard(); }
+  else finishModule();
+}
+
+/* ================= FINISH ================= */
+function finishModule(){
+  const total = MODULES[currentModule].quiz.length;
+  const perfect = correctCount===total;
+  if(perfect) state.perfectTests++;
+  if(!state.done.includes(currentModule)){ state.done.push(currentModule); state.xp+=50; }
+  save(); renderHeader(); checkAchievements();
+  if(correctCount >= total/2) confetti();
+  document.getElementById('quizBox').innerHTML = `
+    <div class="result pop">
+      <div class="big">${perfect?'🏆':correctCount>=total/2?'🎉':'💪'}</div>
+      <h2 style="margin-bottom:10px">${perfect?'Идеально!':'Модуль пройден!'}</h2>
+      <p style="color:var(--muted);margin-bottom:8px">
+        Правильных ответов: <b style="color:var(--text)">${correctCount} из ${total}</b></p>
+      <p style="color:var(--green);font-weight:600;margin-bottom:22px">+50 XP бонус ⚡</p>
+      <button class="btn ghost" onclick="openModule(${currentModule})" style="margin-right:10px">↻ Повторить</button>
+      <button class="btn" onclick="goHome()">К модулям →</button>
+    </div>`;
+}
+
+/* ================= WEBINARS ================= */
+const OWNER_PIN = "1234"; // ← смени PIN владельца здесь!
+let webinars = JSON.parse(localStorage.getItem('lf_webinars') || '[]');
+let ownerMode = false;
+
+function saveWebinars(){ localStorage.setItem('lf_webinars', JSON.stringify(webinars)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtDate(iso){
+  if(!iso) return 'Дата уточняется';
+  const d = new Date(iso);
+  return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}) + ' · ' +
+         d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+}
+function renderWebinars(){
+  renderHeader();
+  const grid = document.getElementById('webGrid');
+  grid.innerHTML = '';
+  if(webinars.length === 0){
+    grid.innerHTML = `<div class="empty-web">📭 Пока нет запланированных вебинаров.<br>Загляни позже!</div>`;
+  } else {
+    webinars.forEach((w,i)=>{
+      const card = document.createElement('div');
+      card.className = 'web-card';
+      card.innerHTML = `
+        <div class="w-icon">🎥</div>
+        <h3>${esc(w.title)}</h3>
+        <div class="w-desc">${esc(w.desc || '')}</div>
+        <div class="w-date">🗓 ${fmtDate(w.date)}</div>
+        <div class="w-actions">
+          <a class="btn small" href="${esc(w.link)}" target="_blank" rel="noopener">🔗 Подключиться</a>
+          ${ownerMode ? `<button class="del-btn" onclick="deleteWebinar(${i})">🗑 Удалить</button>` : ''}
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+  renderOwnerPanel();
+}
+function toggleOwnerLogin(){
+  const panel = document.getElementById('ownerPanel');
+  if(ownerMode){ ownerMode=false; panel.style.display='none'; renderWebinars(); return; }
+  if(panel.style.display==='block'){ panel.style.display='none'; return; }
+  panel.style.display='block';
+  panel.innerHTML = `
+    <div class="owner-box">
+      <h3>🔑 Вход для владельца</h3>
+      <input type="password" id="pinInput" class="full" placeholder="Введи PIN-код"
+        onkeydown="if(event.key==='Enter')ownerLogin()">
+      <div class="owner-actions">
+        <button class="btn small" onclick="ownerLogin()">Войти</button>
+        <button class="btn ghost small" onclick="document.getElementById('ownerPanel').style.display='none'">Отмена</button>
+      </div>
+    </div>`;
+  document.getElementById('pinInput').focus();
+}
+function ownerLogin(){
+  const pin = document.getElementById('pinInput').value;
+  if(pin === OWNER_PIN){ ownerMode = true; toast('👑 Режим владельца включён'); renderWebinars(); }
+  else toast('❌ Неверный PIN');
+}
+function renderOwnerPanel(){
+  const panel = document.getElementById('ownerPanel');
+  const btn = document.getElementById('ownerToggleBtn');
+  if(!ownerMode){ btn.textContent='🔑 Я владелец сайта'; panel.style.display='none'; return; }
+  btn.textContent='🚪 Выйти из режима владельца';
+  panel.style.display='block';
+  panel.innerHTML = `
+    <div class="owner-box">
+      <h3>👑 Добавить вебинар</h3>
+      <div class="form-row">
+        <input id="wTitle" placeholder="Название (напр. Разговорный клуб)">
+        <input id="wDate" type="datetime-local">
+      </div>
+      <textarea id="wDesc" placeholder="Описание: тема занятия, уровень, что взять с собой..."></textarea>
+      <input id="wLink" class="full" placeholder="Ссылка Zoom: https://zoom.us/j/1234567890?pwd=...">
+      <div class="owner-actions">
+        <button class="btn small" onclick="addWebinar()">➕ Опубликовать вебинар</button>
+      </div>
+      <div class="pin-hint">PIN владельца меняется в коде (OWNER_PIN).</div>
+    </div>`;
+}
+function addWebinar(){
+  const title = document.getElementById('wTitle').value.trim();
+  const link  = document.getElementById('wLink').value.trim();
+  const desc  = document.getElementById('wDesc').value.trim();
+  const date  = document.getElementById('wDate').value;
+  if(!title){ toast('⚠️ Укажи название вебинара'); return; }
+  if(!/^https?:\/\/.+/.test(link)){ toast('⚠️ Вставь корректную ссылку (https://...)'); return; }
+  webinars.unshift({title, link, desc, date});
+  saveWebinars();
+  toast('✅ Вебинар опубликован!');
+  renderWebinars();
+}
+function deleteWebinar(i){
+  if(confirm('Удалить вебинар «'+webinars[i].title+'»?')){
+    webinars.splice(i,1); saveWebinars(); renderWebinars();
+    toast('🗑 Вебинар удалён');
+  }
+}
+
+/* ================= INIT ================= */
+applyTheme();
+renderHome();
+</script>
+</body>
+</html>
